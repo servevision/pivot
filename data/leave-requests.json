@@ -9,8 +9,11 @@
     "toDate": "2026-11-27",
     "isHalfDay": false,
     "reason": "Attend an event in Chandigarh organised by HSIM.",
-    "status": "pending",
-    "appliedAt": "2026-11-28T05:49:56.878Z"
+    "status": "approved",
+    "appliedAt": "2026-11-28T05:49:56.878Z",
+    "decidedAt": "2026-11-30T06:45:56.313Z",
+    "decidedBy": "Mohit",
+    "decidedByEmail": "mohit@servevision.io"
   },
   {
     "id": "mwvz7vjoo5ef",

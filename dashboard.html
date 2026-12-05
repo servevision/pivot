@@ -416,6 +416,7 @@ async function pushAllToGitHub() {
     <button class="ni" onclick="gp('emp-records',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Employee Records</button>
     <button class="ni" onclick="gp('signup-requests',this)" id="ni-signup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>Signup Requests <span id="signup-badge" style="background:#ef4444;color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;margin-left:4px;display:none">0</span></button>
     <button class="ni" onclick="gp('leave-approvals',this)" id="ni-leave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Leave Approvals <span id="leave-badge" style="background:#ef4444;color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;margin-left:4px;display:none">0</span></button>
+    <button class="ni" onclick="gp('leave-balance',this)" id="ni-leavebal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6"/><rect x="12" y="8" width="3" height="10"/><rect x="17" y="5" width="3" height="13"/></svg>Leave Balance</button>
     <button class="ni" onclick="gp('attendance',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Attendance</button>
     <button class="ni" onclick="gp('sheet-sync',this)" id="ni-sheetsync"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Google Sheet</button>
     <button class="ni" onclick="gp('password-resets',this)" id="ni-pwreset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Password Resets <span id="pwreset-badge" style="background:#ef4444;color:#fff;border-radius:10px;padding:1px 6px;font-size:10px;margin-left:4px;display:none">0</span></button>
@@ -945,14 +946,20 @@ async function pushAllToGitHub() {
     <!-- LEAVE APPROVALS -->
     <div class="page" id="page-leave-approvals">
       <div style="margin-bottom:14px"><div style="font-size:14px;font-weight:800">Leave Approvals</div>
-      <div style="font-size:11px;color:var(--text2);margin-top:2px">Approve or reject employee leave requests — check their balance below before deciding</div></div>
+      <div style="font-size:11px;color:var(--text2);margin-top:2px">Employee ki leave aur WFH requests — approve ya reject karo. Balance dekhna ho to <a href="#" onclick="gp('leave-balance',document.getElementById('ni-leavebal'));return false" style="color:var(--blue);font-weight:600">Leave Balance</a> kholo.</div></div>
       <div id="leave-approvals-list">Loading...</div>
+    </div>
 
-      <div class="card" style="margin-top:18px">
-        <div class="card-t">🗓️ Leave Balance & Month-wise History</div>
-        <div class="card-sub" style="font-size:11px;color:var(--text2);margin-bottom:10px">CL: 1.5 days earned per month, carries forward · SL: 6 days per financial year (resets each Apr) · WFH: 2 days per month · Click an employee to see every month</div>
+    <!-- LEAVE BALANCE -->
+    <div class="page" id="page-leave-balance">
+      <div style="margin-bottom:14px"><div style="font-size:14px;font-weight:800">Leave Balance</div>
+      <div style="font-size:11px;color:var(--text2);margin-top:2px">Har employee ka CL, SL aur WFH — month-wise, poore saal ka hisaab</div></div>
+
+      <div class="card">
+        <div class="card-t">🗓️ Balance & Month-wise History</div>
+        <div class="card-sub" style="font-size:11px;color:var(--text2);margin-bottom:10px">CL: har mahine 1.5 din milte hain, aage carry hote hain · SL: 6 din saal bhar ke (har April reset) · WFH: 2 din har mahine · Employee par click karke poora saal dekho</div>
         <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center">
-          <input type="text" id="lb-q" placeholder="Search employee..." oninput="renderLeaveBank()" style="flex:1;min-width:180px">
+          <input type="text" id="lb-q" placeholder="Employee dhundo..." oninput="renderLeaveBank()" style="flex:1;min-width:180px">
           <button class="btn btn-sm" onclick="expandAllLeaveBank(true)">Expand all</button>
           <button class="btn btn-sm" onclick="expandAllLeaveBank(false)">Collapse all</button>
           <button class="btn btn-sm" onclick="exportLeaveBankCSV()">↓ Export CSV</button>
@@ -1297,7 +1304,7 @@ async function pushAllToGitHub() {
 const ST='sv_v6',SC='sv_sal_v4',SH='sv_hol_v2';
 const AV=[['#dbeafe','#1e3a8a'],['#d1fae5','#064e3b'],['#ede9fe','#2e1065'],['#fef3c7','#451a03'],['#fce7f3','#500724'],['#ecfdf5','#022c22'],['#fef2f2','#450a0a'],['#fff7ed','#431407']];
 let SHEETS=[],ALL=[],SAL={},HOL={},EXP=[],C1=null,C2=null;
-const PT={'sheets':'Sheet Registry','salary-setup':'Salary Setup','holiday-setup':'Paid Holidays & Leave','overview':'Overview','salaries':'Salaries','partner-pivot':'Partner Pivot','emp-pivot':'Employee Pivot','workrecord':'Work Record','expenses':'Expenses','emp-records':'Employee Records','signup-requests':'Signup Requests','leave-approvals':'Leave Approvals','attendance':'Attendance','password-resets':'Password Resets','sheet-sync':'Google Sheet','tds':'TDS','sales':'Sales','clients':'Client Data','invoices':'Invoices'};
+const PT={'sheets':'Sheet Registry','salary-setup':'Salary Setup','holiday-setup':'Paid Holidays & Leave','overview':'Overview','salaries':'Salaries','partner-pivot':'Partner Pivot','emp-pivot':'Employee Pivot','workrecord':'Work Record','expenses':'Expenses','emp-records':'Employee Records','signup-requests':'Signup Requests','leave-approvals':'Leave Approvals','leave-balance':'Leave Balance','attendance':'Attendance','password-resets':'Password Resets','sheet-sync':'Google Sheet','tds':'TDS','sales':'Sales','clients':'Client Data','invoices':'Invoices'};
 const MONTH_ORDER=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
 // DATA START DATE — Sirf is month se aage ka data dikhega
@@ -2116,8 +2123,10 @@ function doR(id){
   else if(id==='signup-requests')rSignupRequests();
   else if(id==='leave-approvals'){
     rLeaveApprovals();
-    // Load everything the balance table needs before drawing it, so WFH and
-    // leave counts are never rendered from empty data.
+  }
+  else if(id==='leave-balance'){
+    // Balance table ko draw karne se pehle uska saara data aa jana chahiye,
+    // warna WFH aur leave ki ginti khaali data se ban jayegi.
     (async ()=>{
       const jobs = [loadLeaveAdjustments(), loadLeaveRequestsCache(), loadOfficeHolidays()];
       if(currentCompany==='hsim' && (typeof EMP_RECORDS==='undefined' || !EMP_RECORDS.length)){
@@ -5461,7 +5470,27 @@ async function downloadAttendanceTemplate(){
     }
   });
 
+  // Suraksha jaanch: is range ki koi leave aisi hai jiska employeeId kisi
+  // employee record se match nahi karta? Aisi leave chup-chaap gayab ho jaati
+  // thi (Lavisha ka login SV-EMP-019 par tha, record SV-EMP-016 par). Ab
+  // template to banega hi, par admin ko saaf bata diya jayega.
+  const empIdSet = new Set(EMP_RECORDS.map(e=>e.employeeId));
+  const orphan = leaves.filter(l=>
+    l.status!=='rejected' &&
+    !empIdSet.has(l.employeeId) &&
+    l.fromDate <= to && (l.toDate||l.fromDate) >= from
+  );
+
   dlC(rows, `attendance_template_${from}_to_${to}.csv`);
+
+  if(orphan.length){
+    const who = [...new Set(orphan.map(l=>`${l.employeeName||'(naam nahi)'} — ${l.employeeId||'(ID nahi)'}`))];
+    alert(
+      'Dhyan do: ' + orphan.length + ' leave template me nahi aa payi, kyunki unka Employee ID kisi employee record se match nahi karta:\n\n'
+      + who.join('\n')
+      + '\n\nEmployee Records me is employee ka ID check karo — portal ka login aur record ka ID alag ho gaye hain.'
+    );
+  }
 }
 
 // Ek chhota bhara-hua example, taki pata chale kis column me kya likhna hai.

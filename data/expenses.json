@@ -1,5 +1,22 @@
 [
   {
+    "id": "mxa32yvsvdxc",
+    "name": "10 .shop Domain Registrations",
+    "usd": 9,
+    "inr": 850,
+    "date": "2026-12-05",
+    "partner": "Serve Vision",
+    "payment": "SV Mercury-2262",
+    "cat": "Domain",
+    "subcat": "",
+    "notes": "Invoice VW-202612050704325, Order ID 87d2558c-e414-4501-be69-490d580d803e, 10 domains at $0.90/year each",
+    "fileName": "SV_10ShopDomainRegistrations_850_Dec26.pdf",
+    "originalFileName": "spaceship-87d2558c-e414-4501-be69-490d580d803e.pdf",
+    "createdAt": "2026-12-05T07:21:06.328Z",
+    "updatedAt": "2026-12-05T07:21:06.328Z",
+    "fileRef": "expense-files/mxa32yvsvdxc.pdf"
+  },
+  {
     "id": "mwxe09ha19ct",
     "name": "OpenRouter Credits",
     "usd": 21.21,

@@ -4348,6 +4348,8 @@ function attendanceTableHTML(rows){
     if(s==='sick-leave') return '<span class="badge b-purple">Sick Leave</span>';
     if(s==='casual-leave') return '<span class="badge b-purple">Casual Leave</span>';
     if(s==='leave') return '<span class="badge b-purple">Leave</span>';
+    if(s==='wfh') return '<span class="badge b-blue">WFH</span>';
+    if(s==='half-day') return '<span class="badge b-amber">Half Day</span>';
     if(s==='absent') return '<span class="badge b-red">Absent</span>';
     return '<span class="badge b-green">Present</span>';
   };
@@ -5411,6 +5413,17 @@ function rInvoices(){
 }
 
 
+// Joining / Exit date do tarah se save hoti hai: "2026-11-14" aur
+// "2026-03-31T18:30:00.000Z". Dono ko ek jaisi yyyy-mm-dd me badalta hai,
+// IST ke hisaab se — warna aadhi raat wali ISO date ek din peeche padh jaati.
+function empBoundDate(v){
+  const s = String(v||'').trim();
+  if(!s) return '';
+  if(!s.includes('T')) return s.slice(0,10);
+  const d = new Date(s);
+  return isNaN(d) ? '' : isoDate(d);
+}
+
 function toHHMM(iso){
   if(!iso) return '';
   const d = new Date(iso);
@@ -5431,11 +5444,29 @@ async function downloadAttendanceTemplate(){
 
   const rows = [['Employee ID','Employee Name','Date','Day','Status','Check-in Time (HH:MM)','Check-out Time (HH:MM)','Leave ID','Leave Type']];
 
+  // Jin logon ne chhod diya hai unki khaali rows har mahine aati rehti thi.
+  // Ab: Exit Date ke baad ki aur Joining Date se pehle ki rows banti hi nahi.
+  const skippedLeft = [];
+
   EMP_RECORDS.forEach(emp=>{
+    const joinStr = empBoundDate(emp.dateOfJoining);
+    const exitStr = empBoundDate(emp.exitDate);
+    const hasLeft = String(emp.status||'').toLowerCase() === 'inactive';
+
+    // Chhod chuka hai par Exit Date likhi hi nahi — kab tak rows banayein, pata
+    // nahi. Isliye chhod dete hain, aur neeche admin ko naam bata dete hain.
+    if(hasLeft && !exitStr){ skippedLeft.push(emp.name || emp.employeeId); return; }
+
     let d = new Date(from+'T00:00:00');
     const endD = new Date(to+'T00:00:00');
     while(d <= endD){
       const dateStr = isoDate(d);
+
+      // Joining se pehle ya exit ke baad ka din — iski row banti hi nahi.
+      if((joinStr && dateStr < joinStr) || (exitStr && dateStr > exitStr)){
+        d.setDate(d.getDate()+1);
+        continue;
+      }
       const matchLeave = leaves.find(l=>l.employeeId===emp.employeeId && l.status!=='rejected' && l.fromDate<=dateStr && (l.toDate||l.fromDate)>=dateStr);
       const existing = ATT_RECORDS.find(a=>a.employeeId===emp.employeeId && a.date===dateStr);
 
@@ -5483,14 +5514,24 @@ async function downloadAttendanceTemplate(){
 
   dlC(rows, `attendance_template_${from}_to_${to}.csv`);
 
+  const notes = [];
+  if(skippedLeft.length){
+    notes.push(
+      'Ye log chhod chuke hain, inki rows template me nahi daali gayi:\n  '
+      + skippedLeft.join('\n  ')
+      + '\n\nAgar inke kuch din bharne hain to Employee Records me inki Exit Date daal do —'
+      + ' phir us date tak ki rows apne aap aane lagengi.'
+    );
+  }
   if(orphan.length){
     const who = [...new Set(orphan.map(l=>`${l.employeeName||'(naam nahi)'} — ${l.employeeId||'(ID nahi)'}`))];
-    alert(
-      'Dhyan do: ' + orphan.length + ' leave template me nahi aa payi, kyunki unka Employee ID kisi employee record se match nahi karta:\n\n'
-      + who.join('\n')
+    notes.push(
+      orphan.length + ' leave template me nahi aa payi, kyunki unka Employee ID kisi employee record se match nahi karta:\n  '
+      + who.join('\n  ')
       + '\n\nEmployee Records me is employee ka ID check karo — portal ka login aur record ka ID alag ho gaye hain.'
     );
   }
+  if(notes.length) alert('Dhyan do:\n\n' + notes.join('\n\n────────────\n\n'));
 }
 
 // Ek chhota bhara-hua example, taki pata chale kis column me kya likhna hai.

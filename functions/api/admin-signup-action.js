@@ -85,6 +85,21 @@ export async function onRequestPost(context){
     for(let attempt=0; attempt<5; attempt++){
       const {content:employees,sha:empSha}=await ghRead('employees');
       const empList=employees||[];
+
+      // Is email ka employee record pehle se hai? To naya record NAHI banate —
+      // wahi purana employeeId use karte hain.
+      // Pehle kya hota tha: approve karne par naya record + nayi ID ban jaati,
+      // Employee Records me do Lavisha dikhne lagti, admin duplicate hata deta,
+      // aur login us hati hui ID par reh jata. Uske baad uski leave/attendance
+      // kisi employee se match hi nahi hoti thi — report me gayab.
+      const reqEmail=String(reqItem.email||'').toLowerCase().trim();
+      const already=empList.find(e=>String(e.email||'').toLowerCase().trim()===reqEmail);
+      if(already && already.employeeId){
+        employeeId=already.employeeId;
+        ok=true;
+        break;
+      }
+
       employeeId=genEmployeeId(empList);
       empList.push({
         employeeId,name:reqItem.name,email:reqItem.email,

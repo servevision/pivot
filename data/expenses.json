@@ -1,5 +1,22 @@
 [
   {
+    "id": "mxhht897aqa3",
+    "name": "Domain Reactivation - tejasgoel.com",
+    "usd": 15.18,
+    "inr": 1460,
+    "date": "2026-12-05",
+    "partner": "Serve Vision",
+    "payment": "SV Mercury-4877",
+    "cat": "Domain",
+    "subcat": "Renewal",
+    "notes": "Order #221420757, Transaction ID: 268617079, Namecheap domain reactivation for tejasgoel.com (1 year)",
+    "fileName": "SV_DomainReactivationTejasgoelCom_1460_Dec26.pdf",
+    "originalFileName": "namecheap-order-221420757.pdf",
+    "createdAt": "2026-12-10T11:47:49.388Z",
+    "updatedAt": "2026-12-10T11:47:49.388Z",
+    "fileRef": "expense-files/mxhht897aqa3.pdf"
+  },
+  {
     "id": "mxhhrmp0jb7e",
     "name": "PAPEEGO.com Domain Renewal",
     "usd": 23.19,

@@ -1,5 +1,22 @@
 [
   {
+    "id": "mxhhrmp0jb7e",
+    "name": "PAPEEGO.com Domain Renewal",
+    "usd": 23.19,
+    "inr": 2200,
+    "date": "2026-12-05",
+    "partner": "Serve Vision",
+    "payment": "SV Mercury-2262",
+    "cat": "Domain",
+    "subcat": "",
+    "notes": "Receipt #4215342192, GoDaddy 1yr .COM renewal, ICANN fee $0.20, MasterCard ****2262",
+    "fileName": "SV_PAPEEGOComDomainRenewal_2200_Dec26.pdf",
+    "originalFileName": "GoDaddy domain renewal.pdf",
+    "createdAt": "2026-12-10T11:46:34.788Z",
+    "updatedAt": "2026-12-10T11:46:34.788Z",
+    "fileRef": "expense-files/mxhhrmp0jb7e.pdf"
+  },
+  {
     "id": "mxa32yvsvdxc",
     "name": "10 .shop Domain Registrations",
     "usd": 9,

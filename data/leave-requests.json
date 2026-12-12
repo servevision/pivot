@@ -1,5 +1,18 @@
 [
   {
+    "id": "mxk2njsntm6v",
+    "employeeId": "SV-EMP-010",
+    "employeeName": "Aman Khokhar",
+    "employeeEmail": "aman@servevision.io",
+    "leaveType": "WFH",
+    "fromDate": "2026-12-12",
+    "toDate": "2026-12-12",
+    "isHalfDay": false,
+    "reason": "WFH",
+    "status": "pending",
+    "appliedAt": "2026-12-12T07:06:48.695Z"
+  },
+  {
     "id": "mxc2mub8vvi4",
     "employeeId": "SV-EMP-010",
     "employeeName": "Aman Khokhar",

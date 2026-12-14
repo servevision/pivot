@@ -70,8 +70,11 @@
     "toDate": "2026-12-04",
     "isHalfDay": false,
     "reason": "Marriage Function",
-    "status": "pending",
-    "appliedAt": "2026-12-02T03:08:46.989Z"
+    "status": "approved",
+    "appliedAt": "2026-12-02T03:08:46.989Z",
+    "decidedAt": "2026-12-14T07:29:01.674Z",
+    "decidedBy": "Mohit",
+    "decidedByEmail": "mohit@servevision.io"
   },
   {
     "id": "mx43ck1v75ug",

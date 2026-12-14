@@ -9,8 +9,11 @@
     "toDate": "2026-12-14",
     "isHalfDay": false,
     "reason": "fever",
-    "status": "pending",
-    "appliedAt": "2026-12-14T01:28:25.712Z"
+    "status": "approved",
+    "appliedAt": "2026-12-14T01:28:25.712Z",
+    "decidedAt": "2026-12-14T07:29:22.251Z",
+    "decidedBy": "Mohit",
+    "decidedByEmail": "mohit@servevision.io"
   },
   {
     "id": "mxk2njsntm6v",

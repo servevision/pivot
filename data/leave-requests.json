@@ -22,8 +22,11 @@
     "toDate": "2026-12-12",
     "isHalfDay": false,
     "reason": "WFH",
-    "status": "pending",
-    "appliedAt": "2026-12-12T07:06:48.695Z"
+    "status": "approved",
+    "appliedAt": "2026-12-12T07:06:48.695Z",
+    "decidedAt": "2026-12-14T07:27:57.674Z",
+    "decidedBy": "Mohit",
+    "decidedByEmail": "mohit@servevision.io"
   },
   {
     "id": "mxc2mub8vvi4",

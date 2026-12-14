@@ -1,5 +1,18 @@
 [
   {
+    "id": "mxmlg38wocre",
+    "employeeId": "SV-EMP-011",
+    "employeeName": "Yogesh Miglani",
+    "employeeEmail": "myogesh805@gmail.com",
+    "leaveType": "SL",
+    "fromDate": "2026-12-14",
+    "toDate": "2026-12-14",
+    "isHalfDay": false,
+    "reason": "fever",
+    "status": "pending",
+    "appliedAt": "2026-12-14T01:28:25.712Z"
+  },
+  {
     "id": "mxk2njsntm6v",
     "employeeId": "SV-EMP-010",
     "employeeName": "Aman Khokhar",

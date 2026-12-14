@@ -54,8 +54,11 @@
     "toDate": "2026-12-03",
     "isHalfDay": false,
     "reason": "bad stomach",
-    "status": "pending",
-    "appliedAt": "2026-12-03T04:04:46.069Z"
+    "status": "approved",
+    "appliedAt": "2026-12-03T04:04:46.069Z",
+    "decidedAt": "2026-12-14T07:28:37.295Z",
+    "decidedBy": "Mohit",
+    "decidedByEmail": "mohit@servevision.io"
   },
   {
     "id": "mx5jqxal7koy",

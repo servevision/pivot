@@ -1,5 +1,18 @@
 [
   {
+    "id": "mxtvu8ux4nmv",
+    "employeeId": "SV-EMP-009",
+    "employeeName": "Sunita Mahata",
+    "employeeEmail": "sunitamahata@servevision.io",
+    "leaveType": "WFH",
+    "fromDate": "2026-12-19",
+    "toDate": "2026-12-19",
+    "isHalfDay": false,
+    "reason": "Dear Sir,\n\nI would like to request work from home for today as I have my passport police verification scheduled and need to be present at my residence for the same.\n\nI will be available throughout the working hours and will ensure that all my assigned tasks are completed on time without any disruption.\n\nKindly approve my request for work from home for today.\n\nThank you for your understanding.\n\nBest regards,\nSunita Mahata",
+    "status": "pending",
+    "appliedAt": "2026-12-19T03:53:45.561Z"
+  },
+  {
     "id": "mxmlg38wocre",
     "employeeId": "SV-EMP-011",
     "employeeName": "Yogesh Miglani",

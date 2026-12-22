@@ -1,5 +1,18 @@
 [
   {
+    "id": "mxy8gfxfupli",
+    "employeeId": "SV-EMP-006",
+    "employeeName": "Monika Bhardwaj",
+    "employeeEmail": "monikaservevision567@gmail.com",
+    "leaveType": "CL",
+    "fromDate": "2026-12-21",
+    "toDate": "2026-12-21",
+    "isHalfDay": false,
+    "reason": "I have a doctor's appointment",
+    "status": "pending",
+    "appliedAt": "2026-12-22T04:58:01.251Z"
+  },
+  {
     "id": "mxy8euyem56j",
     "employeeId": "SV-EMP-016",
     "employeeName": "Lavisha Sharma",

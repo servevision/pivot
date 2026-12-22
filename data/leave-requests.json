@@ -1,5 +1,18 @@
 [
   {
+    "id": "mxy8euyem56j",
+    "employeeId": "SV-EMP-016",
+    "employeeName": "Lavisha Sharma",
+    "employeeEmail": "lavishasharma.sv@gmail.com",
+    "leaveType": "WFH",
+    "fromDate": "2026-12-17",
+    "toDate": "2026-12-17",
+    "isHalfDay": false,
+    "reason": "Due to health issues.",
+    "status": "pending",
+    "appliedAt": "2026-12-22T04:56:47.414Z"
+  },
+  {
     "id": "mxwqqbcq0qsj",
     "employeeId": "SV-EMP-011",
     "employeeName": "Yogesh Miglani",

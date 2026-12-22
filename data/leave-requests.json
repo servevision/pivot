@@ -22,8 +22,11 @@
     "toDate": "2026-12-17",
     "isHalfDay": false,
     "reason": "Due to health issues.",
-    "status": "pending",
-    "appliedAt": "2026-12-22T04:56:47.414Z"
+    "status": "approved",
+    "appliedAt": "2026-12-22T04:56:47.414Z",
+    "decidedAt": "2026-12-22T11:05:42.491Z",
+    "decidedBy": "Mohit",
+    "decidedByEmail": "mohit@servevision.io"
   },
   {
     "id": "mxwqqbcq0qsj",

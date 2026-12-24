@@ -1,5 +1,18 @@
 [
   {
+    "id": "my1gni8eqhv2",
+    "employeeId": "SV-EMP-006",
+    "employeeName": "Monika Bhardwaj",
+    "employeeEmail": "monikaservevision567@gmail.com",
+    "leaveType": "CL",
+    "fromDate": "2026-12-25",
+    "toDate": "2026-12-26",
+    "isHalfDay": false,
+    "reason": "I have some Personal Work",
+    "status": "pending",
+    "appliedAt": "2026-12-24T11:10:46.286Z"
+  },
+  {
     "id": "mxy8gfxfupli",
     "employeeId": "SV-EMP-006",
     "employeeName": "Monika Bhardwaj",

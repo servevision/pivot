@@ -1,5 +1,18 @@
 [
   {
+    "id": "my1it3sorfyc",
+    "employeeId": "SV-EMP-009",
+    "employeeName": "Sunita Mahata",
+    "employeeEmail": "sunitamahata@servevision.io",
+    "leaveType": "SL",
+    "fromDate": "2026-12-24",
+    "toDate": "2026-12-24",
+    "isHalfDay": false,
+    "reason": "Dear Sir,\n\nI would like to request leave for today as I have a scheduled doctor’s appointment. Kindly approve my leave for the day.\n\nThank you for your understanding.\n\nRegards",
+    "status": "pending",
+    "appliedAt": "2026-12-24T12:11:06.744Z"
+  },
+  {
     "id": "my1gni8eqhv2",
     "employeeId": "SV-EMP-006",
     "employeeName": "Monika Bhardwaj",

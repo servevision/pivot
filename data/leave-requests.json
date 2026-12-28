@@ -22,8 +22,11 @@
     "toDate": "2026-12-26",
     "isHalfDay": false,
     "reason": "I have some Personal Work",
-    "status": "pending",
-    "appliedAt": "2026-12-24T11:10:46.286Z"
+    "status": "approved",
+    "appliedAt": "2026-12-24T11:10:46.286Z",
+    "decidedAt": "2026-12-28T10:37:37.663Z",
+    "decidedBy": "Mohit",
+    "decidedByEmail": "mohit@servevision.io"
   },
   {
     "id": "mxy8gfxfupli",

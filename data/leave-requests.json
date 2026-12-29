@@ -1,5 +1,18 @@
 [
   {
+    "id": "my86hww9ni5i",
+    "employeeId": "SV-EMP-010",
+    "employeeName": "Aman Khokhar",
+    "employeeEmail": "aman@servevision.io",
+    "leaveType": "SL",
+    "fromDate": "2026-12-28",
+    "toDate": "2026-12-28",
+    "isHalfDay": false,
+    "reason": "Sick",
+    "status": "pending",
+    "appliedAt": "2026-12-29T04:00:52.425Z"
+  },
+  {
     "id": "my1it3sorfyc",
     "employeeId": "SV-EMP-009",
     "employeeName": "Sunita Mahata",
